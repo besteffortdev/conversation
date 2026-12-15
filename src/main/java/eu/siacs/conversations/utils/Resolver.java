@@ -102,6 +102,16 @@ public class Resolver {
         return port == 443 || port == XMPP_PORT_DIRECT_TLS;
     }
 
+    /**
+     * Moves the address that worked last time to the front of the list. Each address that a
+     * firewall drops costs a whole socket timeout: with only port 5222 let through, every login
+     * waited for direct TLS on 5223, which sorts first, before trying the address that works.
+     */
+    public static void tryFirst(final List<Result> results, final Result lastWorking) {
+        results.remove(lastWorking);
+        results.add(0, lastWorking);
+    }
+
     public static List<Result> resolve(final String domain) {
         final List<Result> ipResults = fromIpAddress(domain);
         if (!ipResults.isEmpty()) {
