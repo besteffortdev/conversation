@@ -426,12 +426,12 @@ public class XmppConnection implements Runnable {
                 } else {
                     storedBackupResult =
                             mXmppConnectionService.databaseBackend.findResolverResult(domain);
-                    if (storedBackupResult != null && !results.contains(storedBackupResult)) {
-                        results.add(storedBackupResult);
+                    if (storedBackupResult != null) {
+                        Resolver.tryFirst(results, storedBackupResult);
                         Log.d(
                                 Config.LOGTAG,
                                 account.getJid().asBareJid()
-                                        + ": loaded backup resolver result from db: "
+                                        + ": trying the last working resolver result first: "
                                         + storedBackupResult);
                     }
                 }
