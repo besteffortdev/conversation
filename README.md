@@ -38,6 +38,10 @@ on version 2.20.4. It differs from upstream as follows:
   for more, and "Add" (or "Create") finishes. The search also opens while your account isn't
   connected or is disabled, says so, and starts over once it's back. Servers without a user
   directory get the usual dialog or contact list.
+* **Fast sign-in behind firewalls.** The app tries the server address that worked last time
+  first. Conversations tries direct TLS (port 5223) before port 5222 and waits 12 seconds for
+  each address that doesn't answer, so behind a firewall that lets only 5222 through, every
+  sign-in took about 25 seconds. Now only the first one does.
 
 
 ---
