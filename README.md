@@ -42,6 +42,9 @@ on version 2.20.4. It differs from upstream as follows:
   first. Conversations tries direct TLS (port 5223) before port 5222 and waits 12 seconds for
   each address that doesn't answer, so behind a firewall that lets only 5222 through, every
   sign-in took about 25 seconds. Now only the first one does.
+* **Retry after VPN changes.** If an account can't reach its server, Conversations retries
+  two seconds after Android reports that a VPN connected or its network settings changed.
+  This also covers profile switches that change DNS or routing. Connected accounts stay online.
 
 
 ---
